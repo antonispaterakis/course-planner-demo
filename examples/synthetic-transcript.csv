@@ -1,0 +1,5 @@
+course_id,grade,status
+DEMO-101,8.2,passed
+DEMO-102,6.4,passed
+DEMO-103,,pending
+DEMO-104,3.8,owed

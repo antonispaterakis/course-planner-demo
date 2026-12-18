@@ -1,0 +1,373 @@
+.ios-modal-scrim {
+  --ios-onboarding-surface: #1c1c1e;
+  --ios-onboarding-surface-secondary: #2c2c2e;
+  --ios-onboarding-label: #ffffff;
+  --ios-onboarding-label-secondary: rgba(235, 235, 245, 0.68);
+  --ios-onboarding-separator: rgba(84, 84, 88, 0.58);
+  --ios-onboarding-fill: rgba(120, 120, 128, 0.24);
+  --ios-onboarding-blue: #0a84ff;
+  --ios-onboarding-blue-pressed: #0077e6;
+  --ios-onboarding-green: #30d158;
+  --ios-onboarding-green-fill: rgba(48, 209, 88, 0.12);
+  --ios-onboarding-red: #ff453a;
+  --ios-onboarding-red-fill: rgba(255, 69, 58, 0.12);
+  --ios-onboarding-focus: rgba(10, 132, 255, 0.34);
+
+  position: fixed;
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  width: var(--app-phone-width, min(100vw, 393px));
+  height: var(--app-phone-height, min(100dvh, 852px));
+  padding: 12px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transform: translate(-50%, -50%);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-theme="light"] .ios-modal-scrim {
+  --ios-onboarding-surface: #ffffff;
+  --ios-onboarding-surface-secondary: #f2f2f7;
+  --ios-onboarding-label: #000000;
+  --ios-onboarding-label-secondary: rgba(60, 60, 67, 0.68);
+  --ios-onboarding-separator: rgba(60, 60, 67, 0.18);
+  --ios-onboarding-fill: rgba(120, 120, 128, 0.16);
+  --ios-onboarding-blue: #007aff;
+  --ios-onboarding-blue-pressed: #006ee6;
+  --ios-onboarding-green: #248a3d;
+  --ios-onboarding-green-fill: rgba(52, 199, 89, 0.12);
+  --ios-onboarding-red: #d70015;
+  --ios-onboarding-red-fill: rgba(255, 59, 48, 0.1);
+  --ios-onboarding-focus: rgba(0, 122, 255, 0.28);
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.modal-content.ios-modal-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  max-height: calc(100% - 8px);
+  padding: 0;
+  overflow: hidden;
+  color: var(--ios-onboarding-label);
+  background: var(--ios-onboarding-surface);
+  background-image: none;
+  border: 0;
+  border-radius: 28px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.24);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  isolation: isolate;
+}
+
+.modal-content.ios-modal-sheet::before,
+.modal-content.ios-modal-sheet::after {
+  content: none;
+}
+
+.ios-modal-grabber {
+  position: absolute;
+  z-index: 3;
+  top: 8px;
+  left: 50%;
+  width: 36px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--ios-onboarding-fill);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.ios-modal-header {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 28px 64px 16px 20px;
+  border-bottom: 0.5px solid var(--ios-onboarding-separator);
+  background: var(--ios-onboarding-surface);
+}
+
+.ios-modal-heading {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 12px;
+}
+
+.ios-modal-heading__icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: #ffffff;
+  background: var(--ios-onboarding-blue);
+}
+
+.ios-modal-heading__copy {
+  min-width: 0;
+}
+
+.ios-modal-heading__copy h2 {
+  margin: 0;
+  color: var(--ios-onboarding-label);
+  font: 700 20px/25px -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, sans-serif;
+  letter-spacing: -0.32px;
+}
+
+.ios-modal-heading__copy p {
+  margin: 2px 0 0;
+  color: var(--ios-onboarding-label-secondary);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.ios-modal-close {
+  position: absolute;
+  z-index: 4;
+  top: 18px;
+  right: 12px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--ios-onboarding-label-secondary);
+  background: var(--ios-onboarding-fill);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.ios-modal-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px;
+  padding-bottom: max(20px, env(safe-area-inset-bottom, 0px));
+  background: var(--ios-onboarding-surface);
+  -webkit-overflow-scrolling: touch;
+}
+
+.ios-onboarding-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ios-file-input {
+  display: none;
+}
+
+.ios-upload-well {
+  width: 100%;
+  min-height: 176px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 18px;
+  color: var(--ios-onboarding-label);
+  text-align: center;
+  background: var(--ios-onboarding-surface-secondary);
+  border: 1px solid transparent;
+  border-radius: 16px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+.ios-upload-well[data-drag-active="true"] {
+  background: color-mix(in srgb, var(--ios-onboarding-blue) 10%, var(--ios-onboarding-surface-secondary));
+  border-color: var(--ios-onboarding-blue);
+}
+
+.ios-upload-well[data-loading="true"] {
+  cursor: progress;
+}
+
+.ios-upload-well:disabled {
+  opacity: 0.62;
+}
+
+.ios-upload-well__icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: var(--ios-onboarding-blue);
+  background: color-mix(in srgb, var(--ios-onboarding-blue) 12%, transparent);
+  border-radius: 14px;
+}
+
+.ios-upload-well__copy h3 {
+  margin: 0;
+  color: var(--ios-onboarding-label);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.2px;
+}
+
+.ios-upload-well__copy p {
+  max-width: 260px;
+  margin: 4px auto 0;
+  color: var(--ios-onboarding-label-secondary);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.ios-import-status {
+  min-height: 44px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 19px;
+}
+
+.ios-import-status svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.ios-import-status--success {
+  color: var(--ios-onboarding-green);
+  background: var(--ios-onboarding-green-fill);
+}
+
+.ios-import-status--error {
+  color: var(--ios-onboarding-red);
+  background: var(--ios-onboarding-red-fill);
+}
+
+.ios-primary-action {
+  width: 100%;
+  min-height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  color: #ffffff;
+  background: var(--ios-onboarding-blue);
+  border: 0;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.2px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.ios-modal-close:hover,
+.ios-modal-close:active {
+  color: var(--ios-onboarding-label);
+  background: color-mix(in srgb, var(--ios-onboarding-label) 18%, transparent);
+}
+
+.ios-primary-action:hover,
+.ios-primary-action:active {
+  background: var(--ios-onboarding-blue-pressed);
+}
+
+.ios-modal-close:active,
+.ios-upload-well:active,
+.ios-primary-action:active {
+  transform: scale(0.98);
+}
+
+.ios-modal-close:focus-visible,
+.ios-upload-well:focus-visible,
+.ios-primary-action:focus-visible {
+  outline: 3px solid var(--ios-onboarding-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .ios-modal-scrim {
+    --ios-onboarding-surface: #ffffff;
+    --ios-onboarding-surface-secondary: #f2f2f7;
+    --ios-onboarding-label: #000000;
+    --ios-onboarding-label-secondary: rgba(60, 60, 67, 0.68);
+    --ios-onboarding-separator: rgba(60, 60, 67, 0.18);
+    --ios-onboarding-fill: rgba(120, 120, 128, 0.16);
+    --ios-onboarding-blue: #007aff;
+    --ios-onboarding-blue-pressed: #006ee6;
+    --ios-onboarding-green: #248a3d;
+    --ios-onboarding-green-fill: rgba(52, 199, 89, 0.12);
+    --ios-onboarding-red: #d70015;
+    --ios-onboarding-red-fill: rgba(255, 59, 48, 0.1);
+    --ios-onboarding-focus: rgba(0, 122, 255, 0.28);
+    background: rgba(0, 0, 0, 0.24);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios-modal-close,
+  .ios-upload-well,
+  .ios-primary-action {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ios-modal-scrim {
+    --ios-onboarding-surface: Canvas;
+    --ios-onboarding-surface-secondary: Canvas;
+    --ios-onboarding-label: CanvasText;
+    --ios-onboarding-label-secondary: CanvasText;
+    --ios-onboarding-separator: CanvasText;
+    --ios-onboarding-fill: ButtonFace;
+    --ios-onboarding-blue: Highlight;
+    --ios-onboarding-blue-pressed: Highlight;
+    --ios-onboarding-green: CanvasText;
+    --ios-onboarding-green-fill: Canvas;
+    --ios-onboarding-red: CanvasText;
+    --ios-onboarding-red-fill: Canvas;
+    --ios-onboarding-focus: Highlight;
+    background: Canvas;
+  }
+
+  .modal-content.ios-modal-sheet,
+  .ios-upload-well,
+  .ios-import-status,
+  .ios-primary-action,
+  .ios-modal-close {
+    border: 1px solid CanvasText;
+  }
+
+  .ios-primary-action,
+  .ios-modal-heading__icon {
+    color: HighlightText;
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+
+  .ios-modal-close:focus-visible,
+  .ios-upload-well:focus-visible,
+  .ios-primary-action:focus-visible {
+    outline: 3px solid Highlight;
+  }
+}

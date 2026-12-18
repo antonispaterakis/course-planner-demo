@@ -1,0 +1,629 @@
+.modal-overlay.ios-quiz-scrim {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  width: var(--app-phone-width, min(100vw, 393px));
+  height: var(--app-phone-height, min(100dvh, 852px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(12px, env(safe-area-inset-top, 0px)) 12px max(12px, env(safe-area-inset-bottom, 0px));
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transform: translate(-50%, -50%);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ios-quiz-sheet.pref-quiz-modal {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  color: var(--ios-label, #fff);
+  background: var(--ios-surface, #1c1c1e);
+  border: 0;
+  border-radius: 28px;
+  box-shadow: var(--ios-shadow, 0 18px 50px rgba(0, 0, 0, 0.34));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  animation: ios-quiz-enter 180ms ease-out;
+}
+
+.ios-quiz-sheet.pref-quiz-modal::before,
+.ios-quiz-sheet.pref-quiz-modal::after {
+  content: none;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .ios-quiz-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 20px 12px 16px 20px;
+  background: var(--ios-surface);
+  border-bottom: 0.5px solid var(--ios-separator-soft);
+}
+
+.ios-quiz-sheet.pref-quiz-modal .modal-header__title-row {
+  min-width: 0;
+  gap: 12px;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .modal-header__icon {
+  flex: 0 0 auto;
+  color: var(--ios-blue);
+}
+
+.ios-quiz-sheet.pref-quiz-modal .ios-quiz-heading-copy {
+  min-width: 0;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .ios-quiz-step {
+  margin: 0 0 3px;
+  color: var(--ios-label-2);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .modal-header__title {
+  margin: 0;
+  color: var(--ios-label);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 25px;
+  letter-spacing: -0.4px;
+  overflow-wrap: anywhere;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .ios-quiz-close {
+  flex: 0 0 44px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ios-surface-2);
+  color: var(--ios-label-2);
+}
+
+.ios-quiz-sheet.pref-quiz-modal .ios-quiz-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 20px 16px 24px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scroll-padding-block: 12px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .ios-quiz-intro {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .modal-body__description,
+.ios-quiz-sheet.pref-quiz-modal .ios-quiz-tap-hint {
+  margin: 0;
+  color: var(--ios-label-2);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .ios-quiz-tap-hint {
+  color: var(--ios-label);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-counter {
+  display: block;
+  margin: 0;
+  color: var(--ios-blue);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .pref-zones-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 0;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .pref-zone {
+  min-width: 0;
+  min-height: 0;
+  gap: 12px;
+  padding: 16px 0;
+  border: 0;
+  border-top: 0.5px solid var(--ios-separator-soft);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: background-color 140ms ease;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .pref-zone.is-over {
+  background: var(--ios-surface-2);
+  box-shadow: inset 3px 0 var(--ios-blue);
+}
+
+.ios-quiz-sheet.pref-quiz-modal .pref-zone__header {
+  gap: 8px;
+  color: var(--ios-label);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .pref-zone__icon {
+  flex: 0 0 auto;
+  color: var(--ios-label-2);
+}
+
+.ios-quiz-sheet.pref-quiz-modal .pref-zone--liked .pref-zone__icon {
+  color: var(--ios-blue);
+}
+
+.ios-quiz-sheet.pref-quiz-modal .ios-quiz-zone-count {
+  margin-left: auto;
+  color: var(--ios-label-2);
+  font-size: 13px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .pref-zone__content {
+  min-height: 44px;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .pref-zone__placeholder {
+  width: 100%;
+  padding: 8px 0;
+  color: var(--ios-label-2);
+  font-size: 13px;
+  font-style: normal;
+  line-height: 18px;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .pref-tag,
+.ios-quiz-drag-preview.pref-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  max-width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--ios-surface-2, #2c2c2e);
+  color: var(--ios-label, #fff);
+  box-shadow: none;
+  font: 500 14px/20px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  text-align: left;
+  white-space: normal;
+  transform: none;
+
+  touch-action: pan-y;
+  transition: background-color 140ms ease, opacity 140ms ease;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .pref-tag.is-dragging {
+  opacity: 0.35;
+}
+
+.ios-quiz-drag-preview.pref-tag {
+  max-width: min(280px, calc(100vw - 56px));
+  border-color: var(--ios-blue);
+  cursor: grabbing;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .ios-quiz-footer {
+  flex: 0 0 auto;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--ios-surface);
+  border-top: 0.5px solid var(--ios-separator-soft);
+}
+
+.ios-quiz-sheet.pref-quiz-modal .pref-quiz-footer__secondary-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .pref-quiz-footer__secondary-row:has(> :only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ios-quiz-sheet.pref-quiz-modal .ios-quiz-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 8px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ios-blue);
+  box-shadow: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .ios-quiz-button svg {
+  flex: 0 0 auto;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .ios-quiz-button--secondary {
+  background: var(--ios-surface-2);
+  color: var(--ios-label);
+}
+
+.ios-quiz-sheet.pref-quiz-modal .ios-quiz-button--primary {
+  width: 100%;
+  min-height: 50px;
+  background: var(--ios-blue-filled, #006ee6);
+  color: #fff;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .ios-quiz-button:disabled {
+  background: var(--ios-surface-2);
+  color: var(--ios-label-2);
+  cursor: not-allowed;
+}
+
+.ios-quiz-sheet.pref-quiz-modal button,
+.ios-quiz-sheet.pref-quiz-modal .qr-row__pick {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .ios-quiz-button,
+.ios-quiz-sheet.pref-quiz-modal .ios-quiz-close,
+.ios-quiz-sheet.pref-quiz-modal .qr-row__pick {
+  touch-action: manipulation;
+}
+
+.ios-quiz-sheet.pref-quiz-modal :is(button, input):focus-visible,
+.ios-quiz-sheet.pref-quiz-modal .qr-row__pick:has(:focus-visible) {
+  outline: 2px solid var(--ios-blue);
+  outline-offset: 3px;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .modal-header__title:focus {
+  outline: none;
+}
+
+.ios-quiz-sheet.pref-quiz-modal button:active:not(:disabled) {
+  opacity: 0.7;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-panel {
+  gap: 16px;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-lead {
+  margin: 0;
+  color: var(--ios-label-2);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-headline {
+  gap: 10px 16px;
+  padding: 0 0 16px;
+  background: transparent;
+  border: 0;
+  border-bottom: 0.5px solid var(--ios-separator-soft);
+  border-radius: 0;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-headline__label {
+  width: 100%;
+  color: var(--ios-label-2);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-headline__spec {
+  gap: 8px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--ios-blue);
+  font-size: 17px;
+  line-height: 22px;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-headline__pct {
+  color: var(--ios-label-2);
+  font-size: 14px;
+  font-weight: 400;
+  opacity: 1;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-note {
+  gap: 8px;
+  padding: 0;
+  color: var(--ios-label-2);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-note__icon {
+  color: var(--ios-blue);
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-list {
+  gap: 0;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-row {
+  min-width: 0;
+  padding: 16px 0 20px;
+  border: 0;
+  border-top: 0.5px solid var(--ios-separator-soft);
+  border-radius: 0;
+  background: transparent;
+  opacity: 1;
+  transition: none;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-row__pick {
+  display: grid;
+  grid-template-columns: 24px 16px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 0;
+  border-radius: 4px;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-row__check {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--ios-blue);
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-row__rank {
+  min-width: 0;
+  padding-top: 2px;
+  color: var(--ios-label-2);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .ios-quiz-result-copy {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-row__short {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ios-label);
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: 0;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-row__name {
+  display: block;
+  color: var(--ios-label-2);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-row__badge {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--ios-blue);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-row__pct {
+  min-width: 40px;
+  padding-top: 1px;
+  color: var(--ios-label);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-bar {
+  height: 4px;
+  margin-top: 12px;
+  background: var(--ios-surface-3);
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-bar__fill {
+  background: var(--ios-blue);
+  transition: none;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-bar__fill.is-negative {
+  background: var(--ios-label-2);
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-bar__neutral {
+  background: var(--ios-label);
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-why {
+  gap: 4px 8px;
+  margin-top: 12px;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-why__label {
+  width: 100%;
+  color: var(--ios-label);
+  font-size: 12px;
+  line-height: 17px;
+  letter-spacing: 0;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-chip {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ios-label-2);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-chip__hits {
+  margin-left: 4px;
+  font-family: inherit;
+  font-size: inherit;
+  opacity: 1;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-meta {
+  margin: 10px 0 0;
+  color: var(--ios-label-2);
+  font-size: 12px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-empty {
+  gap: 12px;
+  padding: 36px 8px;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-empty__icon {
+  color: var(--ios-blue);
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-empty__title {
+  color: var(--ios-label);
+  font-size: 20px;
+  line-height: 25px;
+  letter-spacing: -0.3px;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .qr-empty__desc {
+  color: var(--ios-label-2);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.ios-quiz-sheet.pref-quiz-modal .ios-quiz-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes ios-quiz-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 359px) {
+  .ios-quiz-sheet.pref-quiz-modal .ios-quiz-header {
+    padding: 16px 10px 12px 16px;
+  }
+
+  .ios-quiz-sheet.pref-quiz-modal .modal-header__title-row {
+    gap: 8px;
+  }
+
+  .ios-quiz-sheet.pref-quiz-modal .modal-header__title {
+    font-size: 18px;
+    line-height: 23px;
+  }
+
+  .ios-quiz-sheet.pref-quiz-modal .ios-quiz-body,
+  .ios-quiz-sheet.pref-quiz-modal .ios-quiz-footer {
+    padding-inline: 12px;
+  }
+
+  .ios-quiz-sheet.pref-quiz-modal .ios-quiz-button svg {
+    display: none;
+  }
+}
+
+@media (max-width: 430px) {
+  .modal-overlay.ios-quiz-scrim {
+    width: var(--app-phone-width, 100vw);
+    height: var(--app-phone-height, 100dvh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios-quiz-sheet.pref-quiz-modal,
+  .ios-quiz-sheet.pref-quiz-modal *,
+  .ios-quiz-drag-preview.pref-tag {
+    animation: none;
+    transition: none;
+    scroll-behavior: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  .ios-quiz-sheet.pref-quiz-modal,
+  .ios-quiz-sheet.pref-quiz-modal .pref-tag,
+  .ios-quiz-sheet.pref-quiz-modal .ios-quiz-button,
+  .ios-quiz-sheet.pref-quiz-modal .ios-quiz-close {
+    border: 1px solid ButtonText;
+  }
+
+  .ios-quiz-sheet.pref-quiz-modal .qr-bar__fill {
+    background: Highlight;
+  }
+}

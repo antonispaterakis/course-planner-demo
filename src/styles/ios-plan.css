@@ -1,0 +1,874 @@
+.app-shell.has-premium-nav .premium-plan-view,
+.app-shell.has-premium-nav .premium-plan-view button {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    Inter, "Helvetica Neue", Arial, sans-serif;
+}
+
+.app-shell.has-premium-nav .premium-plan-view {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--ios-grouped);
+  color: var(--ios-label);
+}
+
+.app-shell.has-premium-nav .premium-plan-view > .main-content,
+.app-shell.has-premium-nav .premium-plan-view .workspace,
+.app-shell.has-premium-nav .premium-plan-view .board-viewport {
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--ios-grouped);
+  background-image: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .board-viewport,
+.app-shell.has-premium-nav .premium-plan-view .board-viewport[data-active-season] {
+  display: flex;
+  flex-direction: column;
+  transition: none;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .ios-plan-toolbar {
+  position: relative;
+  z-index: 30;
+  flex: 0 0 auto;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-bottom: 0.5px solid var(--ios-separator-soft);
+  background: color-mix(in srgb, var(--ios-grouped) 76%, transparent);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+}
+
+.app-shell.has-premium-nav .premium-plan-view .quick-nav-pills {
+  display: none;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-picker {
+  position: relative;
+  inset: auto;
+  z-index: 2;
+  width: auto;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-picker__trigger {
+  width: auto;
+  min-width: 158px;
+  max-width: 250px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 12px 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 0.5px solid var(--ios-separator-soft);
+  border-radius: 14px;
+  background: var(--ios-glass-strong);
+  background-image: none;
+  color: var(--ios-label);
+  box-shadow:
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.16),
+    0 5px 18px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-picker__trigger-label {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-picker__trigger-chevron {
+  flex: 0 0 auto;
+  color: var(--ios-label-2);
+  transition: transform 180ms ease;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-picker.is-open .semester-picker__trigger {
+  background: color-mix(in srgb, var(--ios-blue) 13%, var(--ios-glass-strong));
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-picker.is-open .semester-picker__trigger-chevron {
+  transform: rotate(180deg);
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-picker__options {
+  position: absolute;
+  inset: calc(100% + 8px) auto auto 0;
+  z-index: 120;
+  width: min(260px, calc(100vw - 32px));
+  max-height: min(64dvh, 500px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 6px;
+  border: 0.5px solid var(--ios-separator-soft);
+  border-radius: 16px;
+  background: var(--ios-glass-strong);
+  background-image: none;
+  box-shadow: var(--ios-shadow);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  touch-action: none;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-picker__options::-webkit-scrollbar {
+  display: none;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-picker__options .semester-picker__option {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 10px 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 0;
+  border-bottom: 0.5px solid var(--ios-separator-soft);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ios-label);
+  font-size: 15px;
+  font-weight: 450;
+  line-height: 1.2;
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-picker__options .semester-picker__option:last-child {
+  border-bottom-color: transparent;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-picker__option.is-hovered,
+.app-shell.has-premium-nav .premium-plan-view .semester-picker__option:hover,
+.app-shell.has-premium-nav .premium-plan-view .semester-picker__option:focus-visible {
+  background: var(--ios-fill-3);
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-picker__option.is-active {
+  color: var(--ios-blue);
+  font-weight: 600;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .board-viewport > .timeline-scroll {
+  container-type: inline-size;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0 16px;
+  background: var(--ios-grouped);
+  scroll-behavior: smooth;
+  scroll-padding-inline: 16px;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .board-viewport > .timeline-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .board-viewport > .timeline-scroll:focus-visible {
+  outline: 2px solid var(--ios-blue);
+  outline-offset: -2px;
+  border-radius: 0;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .timeline-board {
+  width: max-content;
+  min-width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 12px;
+  padding: 0;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-column,
+.app-shell.has-premium-nav .premium-plan-view .semester-column.sept-column,
+.app-shell.has-premium-nav .premium-plan-view .semester-column.pool-column,
+.app-shell.has-premium-nav .premium-plan-view .semester-column.term-fall-column,
+.app-shell.has-premium-nav .premium-plan-view .semester-column.term-spring-column {
+  width: calc(100cqw - 40px);
+  min-width: calc(100cqw - 40px);
+  max-width: calc(100cqw - 40px);
+  height: 100%;
+  min-height: 0;
+  flex: 0 0 calc(100cqw - 40px);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 0.5px solid var(--ios-separator-soft);
+  border-radius: 20px;
+  background: var(--ios-surface);
+  background-image: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  transition: opacity 160ms ease, box-shadow 160ms ease;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-column::before,
+.app-shell.has-premium-nav .premium-plan-view .semester-column::after,
+.app-shell.has-premium-nav .premium-plan-view .semester-column .glow-border {
+  display: none;
+  content: none;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-column.is-complete {
+  border-color: var(--ios-separator-soft);
+  box-shadow: none;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-column .column-header,
+.app-shell.has-premium-nav .premium-plan-view .semester-column.term-fall-column .column-header,
+.app-shell.has-premium-nav .premium-plan-view .semester-column.term-spring-column .column-header,
+.app-shell.has-premium-nav .premium-plan-view .semester-column.sept-column .column-header {
+  position: relative;
+  inset: auto;
+  z-index: 4;
+  flex: 0 0 auto;
+  min-height: 76px;
+  padding: 12px 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border: 0;
+  border-bottom: 0.5px solid var(--ios-separator-soft);
+  border-radius: 0;
+  background: var(--ios-surface);
+  background-image: none;
+  color: var(--ios-label);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-column .column-header-top {
+  position: relative;
+  width: 100%;
+  min-height: 44px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between !important;
+  gap: 10px;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-column .column-title {
+  position: static;
+  inset: auto;
+  min-width: 0;
+  max-width: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  transform: none;
+  color: var(--ios-label);
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.022em;
+  line-height: 1.2;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-column .column-title > span:first-of-type {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-term-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--ios-label-3);
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-term-dot--fall {
+  background: var(--ios-blue);
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-term-dot--spring {
+  background: #30b0c7;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-term-dot--september {
+  background: var(--ios-orange);
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-column .column-title .term-chip {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ios-label-2);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-column .column-stats {
+  position: static;
+  inset: auto;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .workload-temp-badge,
+.app-shell.has-premium-nav .premium-plan-view .sept-count-badge {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ios-label-2);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  animation: none;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .workload-temp-badge strong {
+  color: var(--ios-label);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .temp-label-bar {
+  min-height: 18px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ios-label-2);
+  font-size: 13px;
+  font-weight: 450;
+  letter-spacing: 0;
+  line-height: 18px;
+  text-transform: none;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .temp-label-bar > i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .temp-label-bar.temp-complete {
+  color: var(--ios-green);
+}
+
+.app-shell.has-premium-nav .premium-plan-view .temp-label-bar.temp-underload {
+  color: var(--ios-orange);
+}
+
+.app-shell.has-premium-nav .premium-plan-view .temp-label-bar.temp-overload {
+  color: var(--ios-red);
+}
+
+.app-shell.has-premium-nav .premium-plan-view .column-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0 0 calc(104px + env(safe-area-inset-bottom, 0px));
+  border: 0;
+  background: var(--ios-surface);
+  overscroll-behavior-block: contain;
+  scroll-padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .column-content::-webkit-scrollbar {
+  display: none;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-card,
+.app-shell.has-premium-nav .premium-plan-view .course-card.core-course,
+.app-shell.has-premium-nav .premium-plan-view .semester-column.term-fall-column .course-card:not(.is-overlay),
+.app-shell.has-premium-nav .premium-plan-view .semester-column.term-spring-column .course-card:not(.is-overlay),
+.app-shell.has-premium-nav .premium-plan-view .semester-column.sept-column .course-card:not(.is-overlay) {
+  position: relative;
+  min-height: 106px;
+  padding: 11px 10px 7px 14px;
+  display: block;
+  overflow: hidden;
+  border: 0;
+  border-bottom: 0.5px solid var(--ios-separator-soft);
+  border-left: 0;
+  border-radius: 0;
+  background: var(--ios-surface);
+  background-image: none;
+  color: var(--ios-label);
+  box-shadow: none;
+  opacity: 1;
+  cursor: grab;
+  user-select: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: background-color 140ms ease, opacity 140ms ease;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-card::before,
+.app-shell.has-premium-nav .premium-plan-view .course-card::after,
+.app-shell.has-premium-nav .premium-plan-view .course-card .card-bg {
+  display: none;
+  content: none;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-card:hover,
+.app-shell.has-premium-nav .premium-plan-view .course-card:active {
+  z-index: auto;
+  transform: none;
+  background: var(--ios-fill-3);
+  box-shadow: none;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-card.is-dragging {
+  transform: none;
+  opacity: 0.22;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-row__main,
+body:has(.app-shell.has-premium-nav) .course-card.is-overlay .course-row__main {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-row__status-icon,
+body:has(.app-shell.has-premium-nav) .course-card.is-overlay .course-row__status-icon {
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ios-label-3);
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-card.passed .course-row__status-icon,
+body:has(.app-shell.has-premium-nav) .course-card.is-overlay.passed .course-row__status-icon {
+  color: var(--ios-green);
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-card.pending .course-row__status-icon,
+body:has(.app-shell.has-premium-nav) .course-card.is-overlay.pending .course-row__status-icon {
+  color: var(--ios-orange);
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-card.owed .course-row__status-icon,
+body:has(.app-shell.has-premium-nav) .course-card.is-overlay.owed .course-row__status-icon {
+  color: var(--ios-red);
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-row__copy,
+body:has(.app-shell.has-premium-nav) .course-card.is-overlay .course-row__copy {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-title,
+body:has(.app-shell.has-premium-nav) .course-card.is-overlay .course-title {
+  min-width: 0;
+  color: var(--ios-label);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.014em;
+  line-height: 21px;
+  text-decoration: none;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-card.passed .course-title,
+body:has(.app-shell.has-premium-nav) .course-card.is-overlay.passed .course-title {
+  color: var(--ios-label);
+  text-decoration: none;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-row__meta,
+body:has(.app-shell.has-premium-nav) .course-card.is-overlay .course-row__meta {
+  min-width: 0;
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow: hidden;
+  color: var(--ios-label-2);
+  font-size: 12px;
+  font-weight: 450;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-row__code,
+body:has(.app-shell.has-premium-nav) .course-card.is-overlay .course-row__code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-row__meta .term-chip,
+body:has(.app-shell.has-premium-nav) .course-card.is-overlay .course-row__meta .term-chip {
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ios-label-2);
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: 0;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-row__meta .term-chip i,
+body:has(.app-shell.has-premium-nav) .course-card.is-overlay .course-row__meta .term-chip i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ios-blue);
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-row__meta .term-chip.term-spring i,
+body:has(.app-shell.has-premium-nav) .course-card.is-overlay .course-row__meta .term-chip.term-spring i {
+  background: #30b0c7;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-status-badge,
+body:has(.app-shell.has-premium-nav) .course-card.is-overlay .course-status-badge {
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ios-label-2);
+  font-size: inherit;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: inherit;
+  text-overflow: ellipsis;
+  text-transform: none;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-card.passed .course-status-badge {
+  color: var(--ios-green);
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-card.pending .course-status-badge {
+  color: var(--ios-orange);
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-card.owed .course-status-badge {
+  color: var(--ios-red);
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-ects,
+body:has(.app-shell.has-premium-nav) .course-card.is-overlay .course-ects {
+  min-width: 38px;
+  flex: 0 0 auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ios-label-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-ects strong,
+body:has(.app-shell.has-premium-nav) .course-card.is-overlay .course-ects strong {
+  color: var(--ios-label);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 17px;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-ects small,
+body:has(.app-shell.has-premium-nav) .course-card.is-overlay .course-ects small {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 12px;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-row__support,
+body:has(.app-shell.has-premium-nav) .course-card.is-overlay .course-row__support {
+  min-width: 0;
+  min-height: 44px;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-specs.course-row__specializations,
+body:has(.app-shell.has-premium-nav) .course-card.is-overlay .course-specs.course-row__specializations {
+  min-width: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-specs .spec-dot,
+body:has(.app-shell.has-premium-nav) .course-card.is-overlay .course-specs .spec-dot {
+  width: 6px;
+  height: 6px;
+  order: initial;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: var(--spec-color);
+  box-shadow: none;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-footer.course-row__actions {
+  min-width: 0;
+  margin: 0 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-row__actions button {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ios-label-2);
+  box-shadow: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-row__actions .move-btn {
+  color: var(--ios-blue);
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-row__actions button:hover,
+.app-shell.has-premium-nav .premium-plan-view .course-row__actions button:focus-visible {
+  background: var(--ios-fill-3);
+  color: var(--ios-blue);
+}
+
+.app-shell.has-premium-nav .premium-plan-view .course-row__actions button:active {
+  transform: scale(0.94);
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-column.is-drop-valid,
+.app-shell.has-premium-nav .premium-plan-view .semester-column.is-drop-valid.is-over,
+.app-shell.has-premium-nav .premium-plan-view .semester-column.is-over-valid {
+  border-color: var(--ios-blue);
+  background: var(--ios-surface);
+  box-shadow: inset 0 0 0 1.5px var(--ios-blue);
+  transform: none;
+  opacity: 1;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .semester-column.is-drop-invalid,
+.app-shell.has-premium-nav .premium-plan-view .semester-column.is-drop-invalid.is-over,
+.app-shell.has-premium-nav .premium-plan-view .semester-column.is-over-invalid {
+  border-color: var(--ios-red);
+  background: var(--ios-surface);
+  box-shadow: inset 0 0 0 1px var(--ios-red);
+  transform: none;
+  opacity: 0.62;
+}
+
+body:has(.app-shell.has-premium-nav) .course-card.is-overlay {
+  width: min(337px, calc(100vw - 32px));
+  min-height: 106px;
+  padding: 11px 10px 7px 14px;
+  display: block;
+  overflow: hidden;
+  border: 0.5px solid var(--ios-separator-soft);
+  border-radius: 18px;
+  background: var(--ios-surface);
+  background-image: none;
+  color: var(--ios-label);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+  opacity: 1;
+  transform: scale(1.015) !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+body:has(.app-shell.has-premium-nav) .course-card.is-overlay::before,
+body:has(.app-shell.has-premium-nav) .course-card.is-overlay::after,
+body:has(.app-shell.has-premium-nav) .course-card.is-overlay .card-bg {
+  display: none;
+  content: none;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .pool-column .column-header {
+  min-height: 118px;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .pool-filters {
+  width: 100%;
+  min-height: 48px;
+  padding: 2px;
+  display: flex;
+  gap: 2px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ios-fill-3);
+}
+
+.app-shell.has-premium-nav .premium-plan-view .pool-filter-btn {
+  min-width: 44px;
+  min-height: 44px;
+  flex: 1 1 0;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ios-label-2);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .pool-filter-btn.active,
+.app-shell.has-premium-nav .premium-plan-view .pool-filter-btn.is-active {
+  background: var(--ios-surface);
+  color: var(--ios-label);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+}
+
+.app-shell.has-premium-nav .premium-plan-view .pool-empty {
+  padding: 38px 18px;
+  color: var(--ios-label-2);
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: center;
+  opacity: 1;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .add-course-inline-btn {
+  width: 100%;
+  min-width: 44px;
+  min-height: 50px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 0;
+  border-bottom: 0.5px solid var(--ios-separator-soft);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ios-blue);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.app-shell.has-premium-nav .premium-plan-view .board-nav-btn {
+  display: none;
+}
+
+@media (max-width: 359px) {
+  .app-shell.has-premium-nav .premium-plan-view .semester-column,
+  .app-shell.has-premium-nav .premium-plan-view .semester-column.sept-column,
+  .app-shell.has-premium-nav .premium-plan-view .semester-column.pool-column {
+    width: calc(100cqw - 32px);
+    min-width: calc(100cqw - 32px);
+    max-width: calc(100cqw - 32px);
+    flex-basis: calc(100cqw - 32px);
+  }
+
+  .app-shell.has-premium-nav .premium-plan-view .course-card {
+    padding-inline-start: 12px;
+  }
+
+  .app-shell.has-premium-nav .premium-plan-view .course-row__actions button {
+    width: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .app-shell.has-premium-nav .premium-plan-view .course-card:hover {
+    background: var(--ios-surface);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell.has-premium-nav .premium-plan-view *,
+  body:has(.app-shell.has-premium-nav) .course-card.is-overlay {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
